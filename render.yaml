@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: it4409-rbac-api-20235367
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ACCESS_TOKEN_TTL
+        value: "3600"
+      - key: CORS_ORIGINS
+        sync: false
+
+  - type: web
+    name: it4409-rbac-web-20235367
+    runtime: static
+    staticPublishPath: frontend
